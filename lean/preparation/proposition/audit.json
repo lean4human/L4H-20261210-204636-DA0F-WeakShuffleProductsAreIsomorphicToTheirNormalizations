@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-letter alphabet and a countably infinite alphabet both qualify. Each vector still has finite support.",
+      "clause": "field-alphabet-and-word-space",
+      "conclusion": "Both algebras and the proposed isomorphism use the same word vector space over the chosen field.",
+      "definitions": "The tensor word space is the finite linear span of the basis of lists, encoded by finitely supported scalar coefficients.",
+      "dependencies": "Mathlib supplies fields, countability, finite lists, and finitely supported functions. These represent the source objects directly.",
+      "hypotheses": "Field and CharZero encode the conditions of Proposition 13, while Countable and Nonempty encode Definition 7.",
+      "nonvacuity": "The rational field and a one-letter alphabet give an instance of the quantified domain.",
+      "quantifiers": "Every characteristic-zero field and every nonempty at-most-countable alphabet are quantified before the coefficients and products.",
+      "scope_and_credit": "Mammez defines the alphabet and word space in Definitions 7 and 8 and extends Proposition 13 in Conjecture 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two empty inputs both equations assign the same basis vector supported on the empty word.",
+      "clause": "coefficients-and-empty-word",
+      "conclusion": "The empty word serves as the two-sided unit, and bilinear extension preserves those equalities on all vectors.",
+      "definitions": "The coefficient functions are the values of the paper’s linear maps on the basis tensors of ordered letter pairs.",
+      "dependencies": "Finsupp.single encodes each basis word, including the empty word, and the finite sums extend the word product.",
+      "hypotheses": "The word product must satisfy both empty-word equations with singleton basis vectors of scalar one.",
+      "nonvacuity": "The two unit equations prescribe compatible values and allow a recursive product for arbitrary coefficient tables.",
+      "quantifiers": "Two coefficient functions are quantified for each field and alphabet. Each empty-input equation ranges over every other word.",
+      "scope_and_credit": "The ordered coefficient maps and two-sided word unit come from Mammez’s Definition 9 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one tail is empty the relevant recursive product uses the corresponding unit equation. Equal heads retain both terms.",
+      "clause": "two-branch-recursion",
+      "conclusion": "The recurrence determines all products of two nonempty basis words from values with smaller total input length.",
+      "definitions": "The first term removes the left head and prefixes that head to the output. The second removes and prefixes the right head.",
+      "dependencies": "Finsupp.lmapDomain implements linear extension of list prefixing by the indicated head in each term.",
+      "hypotheses": "A weak shuffle has zero contraction. The recurrence includes the scalar contributions of exactly the two prefix operations.",
+      "nonvacuity": "Recursion on the sum of input lengths constructs a word product, and induction on that sum gives uniqueness.",
+      "quantifiers": "The identity holds for all ordered heads and all pairs of tails, including equal heads and empty tails.",
+      "scope_and_credit": "Definition 9 gives the two displayed terms and prescribes vanishing contraction for the weak shuffle specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite sum gives the zero equation from Definition 9 automatically when either argument is the zero vector.",
+      "clause": "bilinearity-and-product-laws",
+      "conclusion": "A bilinear product satisfying these two laws and the recursion is the input to the normalization assertion.",
+      "definitions": "The two finite support sums extend the basis rule with the product of the coefficients on the two basis words.",
+      "dependencies": "Finite support makes both sums finite even when the alphabet is countably infinite.",
+      "hypotheses": "The equations for commutativity and associativity are hypotheses on the given recursive product p.",
+      "nonvacuity": "The classical shuffle with both coefficients equal to one on every ordered pair satisfies the weak shuffle laws.",
+      "quantifiers": "Commutativity quantifies over every pair of vectors and associativity over every triple of vectors in the word space.",
+      "scope_and_credit": "The laws and the zero-vector case agree with Definition 9. The proof applies to all vectors in the word space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both coefficients are in zero or one the final branch preserves the input. The test also leaves diagonal f1 intact.",
+      "clause": "first-normalized-coefficient",
+      "conclusion": "The exceptional orientation becomes one, its reverse is zero, and all other off-diagonal first coefficients are retained.",
+      "definitions": "The tests distinguish an exceptional first coefficient, an exceptional reverse coefficient, and the remaining pairs.",
+      "dependencies": "The fixed module explicitly proves exceptional_reverse_zero at lines 301–305 under IsWeakShuffle.",
+      "hypotheses": "The weak shuffle hypotheses force the reverse of an exceptional first coefficient to vanish.",
+      "nonvacuity": "The forced reverse vanishing makes the two normalization bullets in the source compatible on every admissible input.",
+      "quantifiers": "The rule is pointwise for every ordered pair, with exceptional detection applied separately in the two orientations.",
+      "scope_and_credit": "The first two bullets of Proposition 13 give this rule, and Conjecture 14 extends its alphabet range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule permits unequal diagonal values and makes every coefficient unchanged when the alphabet has just one letter.",
+      "clause": "second-normalized-coefficient-and-diagonal",
+      "conclusion": "The normalized second table is the reversed normalized first table off the diagonal and keeps f2 on the diagonal.",
+      "definitions": "The first table retains its diagonal because both tests require distinctness. The second table retains its own diagonal explicitly.",
+      "dependencies": "Comparing the coefficients of the two distinct words ab and ba gives the reversal rule, as in Theorem 10(1).",
+      "hypotheses": "Commutativity for distinct one-letter words requires that the second coefficient equal the reversed first coefficient.",
+      "nonvacuity": "Taking the normalized reverse for g2 is compatible with the separate, independently retained diagonal entries.",
+      "quantifiers": "The second coefficient is specified for every ordered pair and both coefficient tables are preserved on each diagonal pair.",
+      "scope_and_credit": "The last bullet of Proposition 13 preserves both diagonal values, while Definition 9 supplies commutativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On either empty input the normalized product uses the same basis value as the original recursion.",
+      "clause": "normalized-word-product",
+      "conclusion": "The witness q has the unique recursive values of the normalized product used in the mathematical statement.",
+      "definitions": "The same recSpec and the same bilinear extension are applied with g1 and g2 to obtain the normalized product.",
+      "dependencies": "The fixed wsWord construction supplies the witness at normalized coefficients, and the two recursions use identical equations.",
+      "hypotheses": "The original product laws are hypotheses. The laws for q follow from the bijective multiplicative map and the same unit equations.",
+      "nonvacuity": "Total input word length decreases in both branches, so a normalized recursive word product exists before asking for the isomorphism.",
+      "quantifiers": "For each admissible input p, the existential q is required to obey all word equations for the normalized coefficients.",
+      "scope_and_credit": "The normalized weak shuffle product is the product denoted by a prime in Mammez’s Proposition 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the normalized coefficients equal the originals, uniqueness of the recursive product makes the identity equivalence a witness.",
+      "clause": "unital-linear-multiplicative-equivalence",
+      "conclusion": "The equality maps the original product to the normalized product, giving the positive statement of the conjecture.",
+      "definitions": "A LinearEquiv is a bijective linear map over K. Its extra equations impose preservation of the basis empty word and of multiplication.",
+      "dependencies": "The fixed upstream result constructs the linear equivalence, and the matching recursions identify the two operations with its statement.",
+      "hypotheses": "The domain uses the given product and the codomain uses the product determined by the normalized recursive coefficients.",
+      "nonvacuity": "The witness must be bijective and fixes the nonzero empty-word basis element, so the zero map cannot satisfy the conclusion.",
+      "quantifiers": "One linear equivalence is required for each admissible input product, with its multiplication identity required for every pair of vectors.",
+      "scope_and_credit": "Mammez’s Proposition 13 asks for an algebra isomorphism, and her Conjecture 14 asks for the same conclusion for every countable alphabet.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5bcfb3aad998c60caed0c89d534e4757ed9f4ce75ae5a6cfa4895b36bd066b6",
+  "repository": "lean4human/L4H-20261210-204636-DA0F-WeakShuffleProductsAreIsomorphicToTheirNormalizations",
+  "reviewer_operation": "site-review-k0vD1aGguX4AsCTtc0pMAQL2Fhy0_ZmpgJYkAYoLQUo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 14 extends the whole normalization assertion of Proposition 13 from two or three letters to every countable alphabet. Definitions 7–9 determine the domains, word space, unit, two-branch recursion and algebra laws, and Theorem 10(1) determines off-diagonal reversal. The frozen text and Lean preserve those hypotheses, every case of normalization, and the existential unital linear multiplicative bijection. The normalized product inherits the algebra laws through that bijection. The later nilpotence and graded isomorphism questions have separate statements and coordinates.",
+  "source_digest": "fc3d769e9d50678ac53a2162669d08bf20a34e5d9b22f048486b9053f2d772dd",
+  "target_id": "proposition"
+}
