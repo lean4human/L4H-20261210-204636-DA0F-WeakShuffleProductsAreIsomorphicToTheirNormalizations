@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204636-DA0F-WeakShuffleProductsAreIsomorphicToTheirNormalizations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Apply the word recursion in the assumptions with the normalized coefficients $g_1,g_2$ to obtain the product $\\star_{\\mathrm n}$. For an ordered pair $(a,b)$ of distinct letters, if $f_1(a,b)\\notin\\{0,1\\}$, set $g_1(a,b)=1$. Otherwise, if $f_1(b,a)\\notin\\{0,1\\}$, set $g_1(a,b)=0$. In the remaining case, set $g_1(a,b)=f_1(a,b)$. For distinct letters, set $g_2(a,b)=g_1(b,a)$. On the diagonal, set $g_i(a,a)=f_i(a,a)$ for each $i\\in\\{1,2\\}$.\n\nFor every such field, countable alphabet and weak shuffle product, does there exist a $K$-linear bijection $\\Phi\\colon K\\langle X\\rangle\\to K\\langle X\\rangle$ that fixes the unit, $\\Phi(1)=1$, and satisfies the following identity?\n\n$$\n\\Phi(x\\star y)=\\Phi(x)\\star_{\\mathrm n}\\Phi(y)\\qquad(x,y\\in K\\langle X\\rangle)\n$$",
+          "title": "Mammez’s weak shuffle normalization conjecture",
+          "value": "For the classification of weak shuffle algebras up to isomorphism, it suffices to consider products whose off-diagonal coefficients are zero or one."
+        },
+        "zh": {
+          "statement": "用归一化后的系数 $g_1,g_2$ 代入假设中的词递推，得到乘积 $\\star_{\\mathrm n}$。对两个不同字母组成的有序对 $(a,b)$，若 $f_1(a,b)\\notin\\{0,1\\}$，令 $g_1(a,b)=1$。否则，若 $f_1(b,a)\\notin\\{0,1\\}$，令 $g_1(a,b)=0$。其余情形令 $g_1(a,b)=f_1(a,b)$。对不同字母令 $g_2(a,b)=g_1(b,a)$。对角线上令 $g_i(a,a)=f_i(a,a)$，其中 $i\\in\\{1,2\\}$。\n\n对任意满足上述条件的域、可数字母表和弱洗牌积，是否存在 $K$-线性双射 $\\Phi\\colon K\\langle X\\rangle\\to K\\langle X\\rangle$，使得 $\\Phi(1)=1$ 并满足下式？\n\n$$\n\\Phi(x\\star y)=\\Phi(x)\\star_{\\mathrm n}\\Phi(y)\\qquad(x,y\\in K\\langle X\\rangle)\n$$",
+          "title": "Mammez 的弱洗牌积归一化猜想",
+          "value": "对弱洗牌代数按同构分类时，只需考虑非对角系数取零或一的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cécile Mammez"
+        ],
+        "locator": "Weak stuffle algebras, arXiv:2003.09142v3, §2.1, Conjecture 14 (p. 10), referring to Proposition 13 (pp. 9–10). Definitions 7 and 9 specify the alphabet and the weak shuffle product.",
+        "path": "README.md",
+        "prior_credit": "Cécile Mammez proved normalization for alphabets of two or three letters in Proposition 13 and conjectured the extension in Conjecture 14. The Trureturing contributors proved normalization for arbitrary alphabets in their Lean formalization.",
+        "revision": "d404f40124c5e16ed95cd2700abb7e066bc085c8",
+        "sha256": "fc3d769e9d50678ac53a2162669d08bf20a34e5d9b22f048486b9053f2d772dd"
+      },
+      "state": "preparing",
+      "target_digest": "40fa5c0ecf4ef92e60c17bcb7ab1779c9751d2d4fc5d2f98c08d3274696d08b5"
+    }
+  }
 }
