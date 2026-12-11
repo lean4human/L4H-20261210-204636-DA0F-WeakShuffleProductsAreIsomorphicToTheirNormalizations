@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be a field of characteristic zero and $X$ a nonempty alphabet that is finite or countably infinite. Let $K\\langle X\\rangle$ be the vector space with the finite words in $X$ as a basis.",
+      "id": "field-alphabet-and-word-space",
+      "lean_fragment": "∀ (K : Type) [Field K] [CharZero K] (X : Type) [Countable X] [Nonempty X]\n      (f1 f2 : X → X → K),\n      let W := List X →₀ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $1$ for the empty word. Let $f_1,f_2\\colon X\\times X\\to K$. The weak shuffle product $\\star$ is the bilinear extension of the following word product. For every word $w$, set $1\\star w=w\\star 1=w$.",
+      "id": "coefficients-and-empty-word",
+      "lean_fragment": "(f1 f2 : X → X → K),\n      let W := List X →₀ K\n      let WordProduct := List X → List X → W\n      let word : List X → W := fun u => Finsupp.single u 1\n      let recSpec : (X → X → K) → (X → X → K) → WordProduct → Prop :=\n        fun c1 c2 p =>\n          (∀ v, p [] v = word v) ∧\n          (∀ u, p u [] = word u) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For letters $a,b$ and words $u,v$, set\n$$\n(au)\\star(bv)=f_1(a,b)\\,a\\bigl(u\\star(bv)\\bigr)+f_2(a,b)\\,b\\bigl((au)\\star v\\bigr)\n$$\nwhere prefixing extends linearly.",
+      "id": "two-branch-recursion",
+      "lean_fragment": "(∀ (a b : X) (u v : List X),\n            p (a :: u) (b :: v) =\n              c1 a b • Finsupp.lmapDomain K K (List.cons a) (p u (b :: v)) +\n              c2 a b • Finsupp.lmapDomain K K (List.cons b) (p (a :: u) v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weak shuffle product $\\star$ is the bilinear extension of the following word product. For every word $w$, set $1\\star w=w\\star 1=w$. For letters $a,b$ and words $u,v$, set\n$$\n(au)\\star(bv)=f_1(a,b)\\,a\\bigl(u\\star(bv)\\bigr)+f_2(a,b)\\,b\\bigl((au)\\star v\\bigr)\n$$\nwhere prefixing extends linearly. Assume $\\star$ is associative and commutative.",
+      "id": "bilinearity-and-product-laws",
+      "lean_fragment": "let mul : WordProduct → W → W → W :=\n        fun p x y => Finsupp.sum x fun u a =>\n          Finsupp.sum y fun v b => (a * b) • p u v\n      let g1 : X → X → K := fun a b =>\n        if a ≠ b ∧ f1 a b ∉ ({0, 1} : Set K) then 1\n        else if a ≠ b ∧ f1 b a ∉ ({0, 1} : Set K) then 0\n        else f1 a b\n      let g2 : X → X → K := fun a b =>\n        if a = b then f2 a a else g1 b a\n      ∀ p : WordProduct,\n        recSpec f1 f2 p →\n        ((∀ x y, mul p x y = mul p y x) ∧\n          (∀ x y z, mul p (mul p x y) z = mul p x (mul p y z))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordered pair $(a,b)$ of distinct letters, if $f_1(a,b)\\notin\\{0,1\\}$, set $g_1(a,b)=1$. Otherwise, if $f_1(b,a)\\notin\\{0,1\\}$, set $g_1(a,b)=0$. In the remaining case, set $g_1(a,b)=f_1(a,b)$.",
+      "id": "first-normalized-coefficient",
+      "lean_fragment": "let g1 : X → X → K := fun a b =>\n        if a ≠ b ∧ f1 a b ∉ ({0, 1} : Set K) then 1\n        else if a ≠ b ∧ f1 b a ∉ ({0, 1} : Set K) then 0\n        else f1 a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct letters, set $g_2(a,b)=g_1(b,a)$. On the diagonal, set $g_i(a,a)=f_i(a,a)$ for each $i\\in\\{1,2\\}$.",
+      "id": "second-normalized-coefficient-and-diagonal",
+      "lean_fragment": "let g1 : X → X → K := fun a b =>\n        if a ≠ b ∧ f1 a b ∉ ({0, 1} : Set K) then 1\n        else if a ≠ b ∧ f1 b a ∉ ({0, 1} : Set K) then 0\n        else f1 a b\n      let g2 : X → X → K := fun a b =>\n        if a = b then f2 a a else g1 b a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Apply the word recursion in the assumptions with the normalized coefficients $g_1,g_2$ to obtain the product $\\star_{\\mathrm n}$.",
+      "id": "normalized-word-product",
+      "lean_fragment": "∃ q : WordProduct, recSpec g1 g2 q ∧\n          ∃ Φ : W ≃ₗ[K] W,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such field, countable alphabet and weak shuffle product, does there exist a $K$-linear bijection $\\Phi\\colon K\\langle X\\rangle\\to K\\langle X\\rangle$ that fixes the unit, $\\Phi(1)=1$, and satisfies the following identity?\n\n$$\n\\Phi(x\\star y)=\\Phi(x)\\star_{\\mathrm n}\\Phi(y)\\qquad(x,y\\in K\\langle X\\rangle)\n$$",
+      "id": "unital-linear-multiplicative-equivalence",
+      "lean_fragment": "∃ Φ : W ≃ₗ[K] W,\n            Φ (word []) = word [] ∧\n              ∀ x y, Φ (mul p x y) = mul q (Φ x) (Φ y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d404f40124c5e16ed95cd2700abb7e066bc085c8",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Mammez’s countable-alphabet conjecture as the existence of a unit-preserving linear equivalence that intertwines the two recursive multiplications.",
+      "credit": "Cécile Mammez proved the two- and three-letter cases and stated the countable-alphabet conjecture. Trureturing contributors later proved the normalization for arbitrary alphabets in Lean.",
+      "motivation": "Normalization reduces the off-diagonal word-product coefficients to zero or one and preserves the isomorphism classes relevant to classification.",
+      "statement": "Apply the word recursion in the assumptions with the normalized coefficients $g_1,g_2$ to obtain the product $\\star_{\\mathrm n}$. For an ordered pair $(a,b)$ of distinct letters, if $f_1(a,b)\\notin\\{0,1\\}$, set $g_1(a,b)=1$. Otherwise, if $f_1(b,a)\\notin\\{0,1\\}$, set $g_1(a,b)=0$. In the remaining case, set $g_1(a,b)=f_1(a,b)$. For distinct letters, set $g_2(a,b)=g_1(b,a)$. On the diagonal, set $g_i(a,a)=f_i(a,a)$ for each $i\\in\\{1,2\\}$.\n\nFor every such field, countable alphabet and weak shuffle product, does there exist a $K$-linear bijection $\\Phi\\colon K\\langle X\\rangle\\to K\\langle X\\rangle$ that fixes the unit, $\\Phi(1)=1$, and satisfies the following identity?\n\n$$\n\\Phi(x\\star y)=\\Phi(x)\\star_{\\mathrm n}\\Phi(y)\\qquad(x,y\\in K\\langle X\\rangle)\n$$",
+      "title": "Mammez’s weak shuffle normalization conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标将 Mammez 的可数字母表猜想写为存在保持空词单位的线性双射，该双射把原递推乘积送到归一化后的递推乘积。",
+      "credit": "Cécile Mammez 证明了二字母和三字母情形，并提出可数字母表猜想。Trureturing 贡献者随后在 Lean 中证明了任意字母表的归一化。",
+      "motivation": "归一化把词乘积的非对角系数化为零或一，并保留代数的同构类，从而简化分类。",
+      "statement": "用归一化后的系数 $g_1,g_2$ 代入假设中的词递推，得到乘积 $\\star_{\\mathrm n}$。对两个不同字母组成的有序对 $(a,b)$，若 $f_1(a,b)\\notin\\{0,1\\}$，令 $g_1(a,b)=1$。否则，若 $f_1(b,a)\\notin\\{0,1\\}$，令 $g_1(a,b)=0$。其余情形令 $g_1(a,b)=f_1(a,b)$。对不同字母令 $g_2(a,b)=g_1(b,a)$。对角线上令 $g_i(a,a)=f_i(a,a)$，其中 $i\\in\\{1,2\\}$。\n\n对任意满足上述条件的域、可数字母表和弱洗牌积，是否存在 $K$-线性双射 $\\Phi\\colon K\\langle X\\rangle\\to K\\langle X\\rangle$，使得 $\\Phi(1)=1$ 并满足下式？\n\n$$\n\\Phi(x\\star y)=\\Phi(x)\\star_{\\mathrm n}\\Phi(y)\\qquad(x,y\\in K\\langle X\\rangle)\n$$",
+      "title": "Mammez 的弱洗牌积归一化猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204636-DA0F-WeakShuffleProductsAreIsomorphicToTheirNormalizations",
+  "review_scope": {
+    "boundary_cases": "Both empty-word branches agree on the empty pair. A singleton alphabet has only diagonal entries, so normalization is the identity in that case.",
+    "correspondence": {
+      "conclusion": "There is a linear bijection that fixes the unit and takes the original multiplication to the multiplication defined by the normalized coefficient functions.",
+      "correspondence": "The recursion determines each product from its coefficients by induction on total word length. On the weak shuffle hypotheses the reverse exceptional coefficient is already zero, so the original normalization bullets agree.",
+      "definitions": "Definitions 7–9 give nonempty alphabets, the word vector space, and the weak shuffle recursion with zero contraction. Theorem 10(1) gives reversal of the second coefficient off the diagonal.",
+      "hypotheses": "The Lean target assumes a characteristic-zero field, a nonempty at-most-countable alphabet, and a recursive bilinear product with the two-sided empty-word unit, commutativity, and associativity.",
+      "reviewer": "site-review-k0vD1aGguX4AsCTtc0pMAQL2Fhy0_ZmpgJYkAYoLQUo",
+      "scope": "This is the positive form of Conjecture 14, with both finite and countably infinite alphabets. The isomorphism preserves the algebra operations and the unit as required by Proposition 13.",
+      "source_statement": "Cécile Mammez, Weak stuffle algebras, arXiv:2003.09142v3, Conjecture 14 on page 10 extends Proposition 13 on pages 9–10 to every countable alphabet."
+    },
+    "dependencies": "Mathlib supplies the algebraic and finite-support interfaces used by the target. The source review compares matching mathematical definitions, while the pinned Trureturing result supports the later proof submission.",
+    "domains": "The two field and alphabet hypotheses apply before quantifying over ordered coefficient tables. Both products act on finite linear combinations of finite words.",
+    "nonvacuity": "The classical shuffle supplies admissible products, and the recurrence is well founded for any coefficient pair. Thus quantification over products satisfying it gives the intended scope.",
+    "preparer": "site-publication-d404f40124c5e16ed95cd2700abb7e066bc085c8",
+    "reviewer": "site-review-k0vD1aGguX4AsCTtc0pMAQL2Fhy0_ZmpgJYkAYoLQUo",
+    "source_sha256": "fc3d769e9d50678ac53a2162669d08bf20a34e5d9b22f048486b9053f2d772dd",
+    "target_digest": "40fa5c0ecf4ef92e60c17bcb7ab1779c9751d2d4fc5d2f98c08d3274696d08b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cécile Mammez"
+    ],
+    "locator": "Weak stuffle algebras, arXiv:2003.09142v3, §2.1, Conjecture 14 (p. 10), referring to Proposition 13 (pp. 9–10). Definitions 7 and 9 specify the alphabet and the weak shuffle product.",
+    "path": "README.md",
+    "prior_credit": "Cécile Mammez proved normalization for alphabets of two or three letters in Proposition 13 and conjectured the extension in Conjecture 14. The Trureturing contributors proved normalization for arbitrary alphabets in their Lean formalization.",
+    "revision": "d404f40124c5e16ed95cd2700abb7e066bc085c8",
+    "sha256": "fc3d769e9d50678ac53a2162669d08bf20a34e5d9b22f048486b9053f2d772dd"
+  },
+  "source_digest": "fc3d769e9d50678ac53a2162669d08bf20a34e5d9b22f048486b9053f2d772dd",
+  "sources": {
+    "README.md": {
+      "sha256": "fc3d769e9d50678ac53a2162669d08bf20a34e5d9b22f048486b9053f2d772dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (K : Type) [Field K] [CharZero K] (X : Type) [Countable X] [Nonempty X]\n      (f1 f2 : X → X → K),\n      let W := List X →₀ K\n      let WordProduct := List X → List X → W\n      let word : List X → W := fun u => Finsupp.single u 1\n      let recSpec : (X → X → K) → (X → X → K) → WordProduct → Prop :=\n        fun c1 c2 p =>\n          (∀ v, p [] v = word v) ∧\n          (∀ u, p u [] = word u) ∧\n          (∀ (a b : X) (u v : List X),\n            p (a :: u) (b :: v) =\n              c1 a b • Finsupp.lmapDomain K K (List.cons a) (p u (b :: v)) +\n              c2 a b • Finsupp.lmapDomain K K (List.cons b) (p (a :: u) v))\n      let mul : WordProduct → W → W → W :=\n        fun p x y => Finsupp.sum x fun u a =>\n          Finsupp.sum y fun v b => (a * b) • p u v\n      let g1 : X → X → K := fun a b =>\n        if a ≠ b ∧ f1 a b ∉ ({0, 1} : Set K) then 1\n        else if a ≠ b ∧ f1 b a ∉ ({0, 1} : Set K) then 0\n        else f1 a b\n      let g2 : X → X → K := fun a b =>\n        if a = b then f2 a a else g1 b a\n      ∀ p : WordProduct,\n        recSpec f1 f2 p →\n        ((∀ x y, mul p x y = mul p y x) ∧\n          (∀ x y z, mul p (mul p x y) z = mul p x (mul p y z))) →\n        ∃ q : WordProduct, recSpec g1 g2 q ∧\n          ∃ Φ : W ≃ₗ[K] W,\n            Φ (word []) = word [] ∧\n              ∀ x y, Φ (mul p x y) = mul q (Φ x) (Φ y)\n",
+    "state": "preparing",
+    "target_digest": "40fa5c0ecf4ef92e60c17bcb7ab1779c9751d2d4fc5d2f98c08d3274696d08b5"
+  },
+  "target_id": "proposition"
+}
