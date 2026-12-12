@@ -46,4 +46,6 @@ theorem wishpool_solution : wishpool_target_prop := by
   · intro u
     cases u <;> simp only [wsWord]
   · intro a b u v
-    rw [wsWord]
+    conv_lhs => rw [wsWord]
+    all_goals
+      simp only [norm2, norm1] <;> split_ifs <;> rfl
